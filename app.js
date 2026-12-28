@@ -5,6 +5,12 @@ const clear = document.getElementById("clear");
 const taskArea = document.querySelector(".task");
 const total = document.getElementById("total");
 const complete = document.getElementById("completed");
+const del = document.getElementById("delBtn");
+const edit = document.getElementById("editBtn");
+const editBox = document.querySelector(".edit");
+const editTask = document.getElementById("editTask");
+const editForm = document.getElementById("editForm");
+const okBtn = document.getElementById("okBtn");
 
 const storage_key = "task_storage"
 let oldTask = getTask()
@@ -70,11 +76,12 @@ function render(tasks) {
     if (tasks.length === 0) {
         noTask.classList.remove("hidden")
         total.innerText = `Total ${tasks.length} task`
+        complete.innerText = `Completed: ${count}`
         return
     }
 
 
-    tasks.forEach(e => {
+    tasks.forEach((e,index) => {
         const taskBox = document.createElement('div')
         taskBox.className = "taskBox"
 
@@ -101,6 +108,19 @@ function render(tasks) {
         const editBtn = document.createElement('button')
         delBtn.innerText = "X"
         editBtn.innerText = "✎"
+        delBtn.setAttribute('id','delBtn')
+        editBtn.setAttribute('id','editBtn')
+
+        delBtn.addEventListener('click',()=>{
+            tasks.splice(index,1)
+            saveTask(tasks)
+            render(tasks)
+        })
+
+        editBtn.addEventListener('click',()=>{
+            editBox.classList.add("show")
+        })
+
         box2.append(delBtn, editBtn)
         box2.className = "box2"
 
@@ -133,6 +153,22 @@ clear.addEventListener('click', () => {
     localStorage.clear()
     oldTask = []
     render(oldTask)
+})
+
+editForm.addEventListener('submit', (e)=>{
+    e.preventDefault()
+    if(editTask.value == "" || !editTask){
+        alert("Please enter a task!")
+        return
+    }
+
+    const editText = editTask.value.trim()
+
+})
+
+okBtn.addEventListener('click', ()=>{
+    if(editTask.value == "" || !editTask) return
+    editBox.classList.remove("show")
 })
 
 
