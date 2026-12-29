@@ -158,13 +158,11 @@ function render(tasks) {
 
 
 clear.addEventListener('click', () => {
-    oldTask.forEach((e,index) => {
-        if(e.check){
-            oldTask.splice(index,1)
-        }
-        console.log(oldTask)
+    const uncheck = oldTask.filter((value)=>{
+        return value.check == false
     })
-    saveTask(oldTask)
+    saveTask(uncheck)
+    oldTask = getTask()
     render(oldTask)
 })
 
