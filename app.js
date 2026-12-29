@@ -10,7 +10,7 @@ const edit = document.getElementById("editBtn");
 const editBox = document.querySelector(".edit");
 const editTask = document.getElementById("editTask");
 const editForm = document.getElementById("editForm");
-const okBtn = document.getElementById("okBtn");
+const modal = document.querySelector(".modal");
 
 const storage_key = "task_storage"
 let oldTask = getTask()
@@ -81,7 +81,7 @@ function render(tasks) {
     }
 
 
-    tasks.forEach((e,index) => {
+    tasks.forEach((e, index) => {
         const taskBox = document.createElement('div')
         taskBox.className = "taskBox"
 
@@ -108,18 +108,24 @@ function render(tasks) {
         const editBtn = document.createElement('button')
         delBtn.innerText = "X"
         editBtn.innerText = "✎"
-        delBtn.setAttribute('id','delBtn')
-        editBtn.setAttribute('id','editBtn')
+        delBtn.setAttribute('id', 'delBtn')
+        editBtn.setAttribute('id', 'editBtn')
 
-        delBtn.addEventListener('click',()=>{
-            tasks.splice(index,1)
+        delBtn.addEventListener('click', () => {
+            tasks.splice(index, 1)
             saveTask(tasks)
             render(tasks)
         })
 
-        editBtn.addEventListener('click',()=>{
-            editBox.classList.add("show")
+        
+        editBtn.addEventListener('click', () => {
+            boxIndex = index
+            modal.classList.add("show")
         })
+
+
+
+
 
         box2.append(delBtn, editBtn)
         box2.className = "box2"
@@ -149,27 +155,37 @@ function render(tasks) {
 }
 
 
+
+
 clear.addEventListener('click', () => {
-    localStorage.clear()
-    oldTask = []
+    oldTask.forEach((e,index) => {
+        if(e.check){
+            oldTask.splice(index,1)
+        }
+        console.log(oldTask)
+    })
+    saveTask(oldTask)
     render(oldTask)
 })
 
-editForm.addEventListener('submit', (e)=>{
-    e.preventDefault()
-    if(editTask.value == "" || !editTask){
+let boxIndex = null
+editForm.addEventListener('submit', (element) => {
+    element.preventDefault()
+    if (editTask.value == "" || !editTask) {
         alert("Please enter a task!")
         return
     }
 
     const editText = editTask.value.trim()
+    oldTask[boxIndex].newTask = editText
+    modal.classList.remove("show")
+    saveTask(oldTask)
+    render(oldTask)
 
 })
 
-okBtn.addEventListener('click', ()=>{
-    if(editTask.value == "" || !editTask) return
-    editBox.classList.remove("show")
-})
+
+
 
 
 
